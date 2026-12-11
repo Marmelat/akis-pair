@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark" />
+    <title>Akış TV · Telefondan gönder</title>
+    <script type="module" crossorigin src="./assets/index-D4KKJm2U.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D6UjLXHV.css">
+  </head>
+  <body>
+    <main class="card">
+      <header>
+        <svg width="44" height="44" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c9cff"/><stop offset="1" stop-color="#2fe0c0"/></linearGradient></defs><rect x="40" y="90" width="432" height="300" rx="70" fill="url(#g)"/><path d="M130 250c40-70 85-70 126 0s86 70 126 0" stroke="#0b0e16" stroke-width="34" fill="none" stroke-linecap="round"/></svg>
+        <div><h1>Akış TV</h1><p>IPTV bilgilerini TV'ye gönder</p></div>
+      </header>
+
+      <div id="bad" class="notice error" hidden>Bu sayfa TV'deki QR kodla açılmalı. Akış TV'de <b>Telefonla ekle</b>'yi seçip QR kodu yeniden okutun.</div>
+
+      <form id="form" autocomplete="off" novalidate hidden>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" data-kind="xtream" aria-selected="true">Xtream Codes</button>
+          <button type="button" role="tab" data-kind="m3u" aria-selected="false">M3U linki</button>
+        </div>
+
+        <section data-for="xtream">
+          <label>Sunucu adresi<input name="server" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="http://sunucu.com:8080" /></label>
+          <label>Kullanıcı adı<input name="username" autocapitalize="off" spellcheck="false" /></label>
+          <label>Şifre<span class="pw"><input name="password" type="password" autocapitalize="off" spellcheck="false" /><button type="button" id="showpw">Göster</button></span></label>
+        </section>
+
+        <section data-for="m3u" hidden>
+          <label>M3U / M3U8 liste adresi<textarea name="m3uUrl" rows="3" autocapitalize="off" spellcheck="false" placeholder="http://sunucu.com/get.php?username=…&password=…&type=m3u_plus"></textarea></label>
+          <label><span>EPG (XMLTV) adresi <small>isteğe bağlı</small></span><input name="epgUrl" inputmode="url" autocapitalize="off" spellcheck="false" /></label>
+        </section>
+
+        <label><span>Görünen ad <small>isteğe bağlı</small></span><input name="name" placeholder="ör. Ev aboneliği" /></label>
+
+        <button type="submit" id="send" class="primary">TV'ye gönder</button>
+        <div id="status" class="notice" role="status" hidden></div>
+      </form>
+
+      <p class="privacy">🔒 Bilgiler bu telefonda şifrelenir; çözme anahtarı yalnızca TV'deki QR koddadır ve hiçbir sunucuya gönderilmez. Şifreli mesaj hesap gerektirmeyen bir aktarıcıdan geçer.</p>
+    </main>
+  </body>
+</html>
